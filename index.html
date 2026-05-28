@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bateria Virtual - Educação Musical</title>
+    <!-- Tailwind CSS para um visual moderno e limpo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Ícone amigável na aba do navegador (Favicon em formato SVG) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥁</text></svg>">
+    
+    <style>
+        /* Animações extras para dar um visual fluido e profissional */
+        .pad-active {
+            transform: scale(0.95);
+            filter: brightness(1.25);
+        }
+        .glow-bumbo { box-shadow: 0 0 30px rgba(99, 102, 241, 0.6); }
+        .glow-caixa { box-shadow: 0 0 30px rgba(244, 63, 94, 0.6); }
+        .glow-chimbal { box-shadow: 0 0 30px rgba(20, 184, 166, 0.6); }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col justify-between font-sans selection:bg-indigo-500 selection:text-white">
+
+    <!-- Cabeçalho Principal -->
+    <header class="border-b border-slate-800 bg-slate-950/50 backdrop-blur-md sticky top-0 z-50 py-4 px-6">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <span class="text-3xl">🥁</span>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-black bg-gradient-to-r from-indigo-400 via-rose-400 to-teal-400 bg-clip-text text-transparent">
+                        Bateria Virtual Educativa
+                    </h1>
+                    <p class="text-xs text-slate-400">Uma ferramenta interativa para aulas de ritmo e percepção musical</p>
+                </div>
+            </div>
+            <!-- Indicador de Status do Áudio -->
+            <div id="audio-status" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/20 text-xs font-semibold animate-pulse">
+                <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                Clique em qualquer Pad para ativar o Som
+            </div>
+        </div>
+    </header>
+
+    <!-- Área de Conteúdo Central -->
+    <main class="max-w-5xl w-full mx-auto p-4 md:p-6 flex-grow flex flex-col gap-6 justify-center">
+        
+        <!-- Instruções de Uso Simples -->
+        <div class="bg-slate-800/40 border border-slate-700/50 rounded-2xl p-4 text-center text-sm text-slate-300 shadow-inner">
+            <span class="font-bold text-indigo-400">Como tocar:</span> Use as teclas <kbd class="px-2 py-1 bg-slate-700 rounded text-xs font-mono font-bold text-white">A</kbd>, <kbd class="px-2 py-1 bg-slate-700 rounded text-xs font-mono font-bold text-white">S</kbd> e <kbd class="px-2 py-1 bg-slate-700 rounded text-xs font-mono font-bold text-white">D</kbd> no computador, ou simplesmente **toque nos botões coloridos** na tela do seu celular ou tablet!
+        </div>
+
+        <!-- OS INSTRUMENTOS (Pads de Bateria) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <!-- PAD 1: BUMBO (Tecla A) -->
+            <button id="pad-bumbo" class="group relative aspect-square md:aspect-auto md:h-80 bg-gradient-to-b from-slate-800 to-indigo-950/40 border-2 border-indigo-500/30 rounded-3xl flex flex-col justify-between p-6 transition-all duration-100 ease-out hover:border-indigo-400 hover:scale-[1.02] focus:outline-none focus:ring-4 focus:ring-indigo-500/20 active:scale-95">
+                <div class="flex justify-between items-start w-full">
+                    <span class="text-indigo-400 font-extrabold tracking-wider text-xs uppercase bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">BUMBO (Bass Drum)</span>
+                    <span class="hidden md:flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 border border-slate-700 font-mono text-indigo-400 font-black">A</span>
+                </div>
+                <!-- Desenho Simplificado do Instrumento (SVG) -->
+                <div class="my-auto mx-auto w-28 h-28 text-indigo-400 group-hover:scale-110 transition-transform duration-200">
+                    <svg fill="currentColor" viewBox="0 0 24 24" class="w-full h-full"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-4-9h8v2H8z"/></svg>
+                </div>
+                <div class="text-left">
+                    <p class="text-xs text-slate-400">Som grave e encorpado</p>
+                    <p class="text-lg font-bold text-slate-200">Bumbo Marcial</p>
+                </div>
+            </button>
+
+            <!-- PAD 2: CAIXA (Tecla S) -->
+            <button id="pad-caixa" class="group relative aspect-square md:aspect-auto md:h-80 bg-gradient-to-b from-slate-800 to-rose-950/40 border-2 border-rose-500/30 rounded-3xl flex flex-col justify-between p-6 transition-all duration-100 ease-out hover:border-rose-400 hover:scale-[1.02] focus:outline-none focus:ring-4 focus:ring-rose-500/20 active:scale-95">
+                <div class="flex justify-between items-start w-full">
+                    <span class="text-rose-400 font-extrabold tracking-wider text-xs uppercase bg-rose-500/10 px-3 py-1 rounded-full border border-rose-500/20">CAIXA (Snare Drum)</span>
+                    <span class="hidden md:flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 border border-slate-700 font-mono text-rose-400 font-black">S</span>
+                </div>
+                <!-- Desenho Simplificado do Instrumento (SVG) -->
+                <div class="my-auto mx-auto w-28 h-28 text-rose-400 group-hover:scale-110 transition-transform duration-200">
+                    <svg fill="currentColor" viewBox="0 0 24 24" class="w-full h-full"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-2-9h4v2h-4z"/></svg>
+                </div>
+                <div class="text-left">
+                    <p class="text-xs text-slate-400">Som metálico e estalado</p>
+                    <p class="text-lg font-bold text-slate-200">Caixa Brilhante</p>
+                </div>
+            </button>
+
+            <!-- PAD 3: CHIMBAL (Tecla D) -->
+            <button id="pad-chimbal" class="group relative aspect-square md:aspect-auto md:h-80 bg-gradient-to-b from-slate-800 to-teal-950/40 border-2 border-teal-500/30 rounded-3xl flex flex-col justify-between p-6 transition-all duration-100 ease-out hover:border-teal-400 hover:scale-[1.02] focus:outline-none focus:ring-4 focus:ring-teal-500/20 active:scale-95">
+                <div class="flex justify-between items-start w-full">
+                    <span class="text-teal-400 font-extrabold tracking-wider text-xs uppercase bg-teal-500/10 px-3 py-1 rounded-full border border-teal-500/20">CHIMBAL (Hi-Hat)</span>
+                    <span class="hidden md:flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 border border-slate-700 font-mono text-teal-400 font-black">D</span>
+                </div>
+                <!-- Desenho Simplificado do Instrumento (SVG) -->
+                <div class="my-auto mx-auto w-28 h-28 text-teal-400 group-hover:scale-110 transition-transform duration-200">
+                    <svg fill="currentColor" viewBox="0 0 24 24" class="w-full h-full"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                </div>
+                <div class="text-left">
+                    <p class="text-xs text-slate-400">Som agudo e curto (fechado)</p>
+                    <p class="text-lg font-bold text-slate-200">Prato de Condução</p>
+                </div>
+            </button>
+
+        </div>
+
+        <!-- PAINEL DE CONTROLE PEDAGÓGICO (Metrônomo, Gravador e Volume) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-2">
+            
+            <!-- Controle de Volume -->
+            <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-sm font-bold text-slate-300 flex items-center gap-2 mb-2">
+                        🔊 Controle de Volume Geral
+                    </h3>
+                    <p class="text-xs text-slate-400 mb-4">Ajuste para adequar ao som da sala de aula</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="text-slate-400 text-xs">Min</span>
+                    <input id="volume-control" type="range" min="0" max="1" step="0.05" value="0.8" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                    <span class="text-slate-400 text-xs">Max</span>
+                </div>
+            </div>
+
+            <!-- Metrônomo Integrado -->
+            <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-300 flex items-center gap-2 mb-1">
+                            ⏱️ Metrônomo Didático
+                        </h3>
+                        <p class="text-xs text-slate-400">Guia de tempo essencial para as aulas</p>
+                    </div>
+                    <!-- Luz indicadora do tempo do metrônomo -->
+                    <div id="metro-light" class="w-4 h-4 rounded-full bg-slate-800 border border-slate-700 transition-all duration-100"></div>
+                </div>
+
+                <div class="flex items-center gap-4 mt-4">
+                    <div class="flex-grow">
+                        <div class="flex justify-between text-xs text-slate-400 mb-1">
+                            <span>Velocidade (BPM)</span>
+                            <span id="bpm-display" class="font-bold text-indigo-400">100 BPM</span>
+                        </div>
+                        <input id="bpm-control" type="range" min="40" max="220" value="100" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                    </div>
+                    <button id="btn-metro" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-4 py-2 rounded-xl text-xs transition active:scale-95 whitespace-nowrap">
+                        Ligar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Gravador Simples de Loops -->
+            <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-sm font-bold text-slate-300 flex items-center gap-2 mb-1">
+                        🎙️ Gravador de Ritmo
+                    </h3>
+                    <p class="text-xs text-slate-400">Grave uma performance dos alunos e repita!</p>
+                </div>
+                
+                <div class="flex gap-2 mt-4">
+                    <button id="btn-record" class="flex-1 bg-rose-600 hover:bg-rose-500 text-white font-bold py-2 px-3 rounded-xl text-xs transition active:scale-95 flex items-center justify-center gap-1">
+                        <span id="record-icon" class="w-2.5 h-2.5 rounded-full bg-white"></span>
+                        <span id="record-text">Gravar</span>
+                    </button>
+                    <button id="btn-play-record" disabled class="flex-1 bg-slate-800 hover:bg-slate-700 disabled:opacity-30 disabled:cursor-not-allowed text-white font-bold py-2 px-3 rounded-xl text-xs transition active:scale-95 flex items-center justify-center gap-1">
+                        ▶️ Reproduzir
+                    </button>
+                    <button id="btn-clear-record" disabled class="bg-slate-800 hover:bg-slate-700 disabled:opacity-30 disabled:cursor-not-allowed text-slate-400 hover:text-white p-2 rounded-xl transition">
+                        🗑️
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Rodapé com fins pedagógicos -->
+    <footer class="bg-slate-950/80 border-t border-slate-800 text-center py-4 text-xs text-slate-500 px-4 mt-6">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+            <p>Desenvolvido para uso pedagógico e de livre distribuição.</p>
+            <p class="text-slate-400">💡 <span class="italic">Dica: Peça para os alunos alternarem as mãos "A" e "S" imitando uma batida real de rock!</span></p>
+        </div>
+    </footer>
+
+    <!-- LÓGICA E SINTETIZADOR DE ÁUDIO -->
+    <script>
+        // --- 1. CONFIGURAÇÃO DO AUDIO CONTEXT (Web Audio API) ---
+        let audioCtx = null;
+        let mainVolumeNode = null;
+
+        // Função para iniciar e garantir que o áudio do navegador está habilitado
+        function initAudio() {
+            if (audioCtx) return; // Já foi inicializado
+            
+            // Criação do gerenciador de som nativo do navegador
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContextClass();
+            
+            // Nó de Volume Principal do sistema
+            mainVolumeNode = audioCtx.createGain();
+            mainVolumeNode.gain.setValueAtTime(0.8, audioCtx.currentTime);
+            mainVolumeNode.connect(audioCtx.destination);
+
+            // Atualiza o aviso visual na tela avisando que o som está ativo
+            const audioStatus = document.getElementById('audio-status');
+            audioStatus.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span>Áudio Ativo e Pronto';
+            audioStatus.className = "flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-semibold";
+        }
+
+        // --- 2. SÍNTESE DOS INSTRUMENTOS MUSICAIS (A mágica do som feito por código!) ---
+
+        // SOM DO BUMBO (Frequência muito grave que cai rapidamente + distorção)
+        function playBumbo() {
+            if (!audioCtx) initAudio();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            const time = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.connect(gain);
+            gain.connect(mainVolumeNode);
+
+            osc.type = 'sine'; // Onda senoidal suave para som de grave redondo
+            
+            // Frequência começa alta (150Hz) e "desce" de repente para o chão (0.01Hz) para criar o soco/kick do bumbo
+            osc.frequency.setValueAtTime(150, time);
+            osc.frequency.exponentialRampToValueAtTime(0.01, time + 0.3);
+
+            // O volume (ganho) inicia no máximo e morre rapidamente em 350 milissegundos
+            gain.gain.setValueAtTime(1, time);
+            gain.gain.exponentialRampToValueAtTime(0.01, time + 0.35);
+
+            osc.start(time);
+            osc.stop(time + 0.35);
+        }
+
+        // SOM DA CAIXA (Uma mistura de Ruído Branco estalado com uma onda de corpo de bumbo médio)
+        function playCaixa() {
+            if (!audioCtx) initAudio();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            const time = audioCtx.currentTime;
+
+            // 1. Criar ruído branco de vento (A esteira metálica da caixa de bateria)
+            const bufferSize = audioCtx.sampleRate * 0.2; // 0.2 segundos de som
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = Math.random() * 2 - 1; // Valores aleatórios geram ruído de chiado
+            }
+
+            const noiseNode = audioCtx.createBufferSource();
+            noiseNode.buffer = buffer;
+
+            // Filtro para limpar frequências indesejadas do chiado (focar nos médios-agudos)
+            const noiseFilter = audioCtx.createBiquadFilter();
+            noiseFilter.type = 'highpass';
+            noiseFilter.frequency.value = 1000;
+
+            const noiseGain = audioCtx.createGain();
+            noiseGain.gain.setValueAtTime(0.7, time);
+            noiseGain.gain.exponentialRampToValueAtTime(0.01, time + 0.2);
+
+            noiseNode.connect(noiseFilter);
+            noiseFilter.connect(noiseGain);
+            noiseGain.connect(mainVolumeNode);
+
+            // 2. Adicionar o "corpo" da caixa (O golpe da baqueta no couro do tambor)
+            const osc = audioCtx.createOscillator();
+            const oscGain = audioCtx.createGain();
+
+            osc.type = 'triangle'; // Onda triangular dá o tom acústico do tambor
+            osc.frequency.setValueAtTime(180, time);
+            osc.frequency.exponentialRampToValueAtTime(80, time + 0.1);
+
+            oscGain.gain.setValueAtTime(0.8, time);
+            oscGain.gain.exponentialRampToValueAtTime(0.01, time + 0.1);
+
+            osc.connect(oscGain);
+            oscGain.connect(mainVolumeNode);
+
+            // Iniciar e encerrar simultaneamente para formar um som só
+            noiseNode.start(time);
+            osc.start(time);
+
+            noiseNode.stop(time + 0.2);
+            osc.stop(time + 0.1);
+        }
+
+        // SOM DO CHIMBAL (Ruído com filtro passa-alta extremo e decaimento ultra curto)
+        function playChimbal() {
+            if (!audioCtx) initAudio();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            const time = audioCtx.currentTime;
+
+            // Criar ruído rápido de estalo
+            const bufferSize = audioCtx.sampleRate * 0.05; // Apenas 0.05 segundos (super rápido)
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = Math.random() * 2 - 1;
+            }
+
+            const noiseNode = audioCtx.createBufferSource();
+            noiseNode.buffer = buffer;
+
+            // Filtro passa-faixa/alta muito alto para imitar o metal agudo do prato
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.value = 8000;
+
+            const gain = audioCtx.createGain();
+            gain.gain.setValueAtTime(0.6, time);
+            gain.gain.exponentialRampToValueAtTime(0.01, time + 0.05);
+
+            noiseNode.connect(filter);
+            filter.connect(gain);
+            gain.connect(mainVolumeNode);
+
+            noiseNode.start(time);
+            noiseNode.stop(time + 0.06);
+        }
+
+        // --- 3. MAPEAMENTO E CONTROLES DE INTERFACE ---
+
+        // Referência dos elementos de interação da tela
+        const padBumbo = document.getElementById('pad-bumbo');
+        const padCaixa = document.getElementById('pad-caixa');
+        const padChimbal = document.getElementById('pad-chimbal');
+        const volumeControl = document.getElementById('volume-control');
+
+        // Mapeador auxiliar de triggers para acionamento visual unificado
+        function triggerInstrumento(nome) {
+            // Se estivermos gravando, memorizamos a batida
+            gravarBatida(nome);
+
+            if (nome === 'bumbo') {
+                playBumbo();
+                // Ativa efeito visual
+                padBumbo.classList.add('pad-active', 'glow-bumbo');
+                setTimeout(() => padBumbo.classList.remove('pad-active', 'glow-bumbo'), 100);
+            } else if (nome === 'caixa') {
+                playCaixa();
+                padCaixa.classList.add('pad-active', 'glow-caixa');
+                setTimeout(() => padCaixa.classList.remove('pad-active', 'glow-caixa'), 100);
+            } else if (nome === 'chimbal') {
+                playChimbal();
+                padChimbal.classList.add('pad-active', 'glow-chimbal');
+                setTimeout(() => padChimbal.classList.remove('pad-active', 'glow-chimbal'), 100);
+            }
+        }
+
+        // Eventos de clique/toque físico nos botões coloridos (Pads)
+        padBumbo.addEventListener('pointerdown', (e) => { e.preventDefault(); triggerInstrumento('bumbo'); });
+        padCaixa.addEventListener('pointerdown', (e) => { e.preventDefault(); triggerInstrumento('caixa'); });
+        padChimbal.addEventListener('pointerdown', (e) => { e.preventDefault(); triggerInstrumento('chimbal'); });
+
+        // Eventos de Teclado no Computador
+        window.addEventListener('keydown', (event) => {
+            // Ignora se o usuário estiver digitando em campos de input por engano
+            if (event.repeat) return; 
+
+            const key = event.key.toLowerCase();
+            if (key === 'a') {
+                triggerInstrumento('bumbo');
+            } else if (key === 's') {
+                triggerInstrumento('caixa');
+            } else if (key === 'd') {
+                triggerInstrumento('chimbal');
+            }
+        });
+
+        // Evento de ajuste do volume principal
+        volumeControl.addEventListener('input', (e) => {
+            const vol = parseFloat(e.target.value);
+            if (mainVolumeNode) {
+                mainVolumeNode.gain.setValueAtTime(vol, audioCtx.currentTime);
+            }
+        });
+
+        // --- 4. SISTEMA DO METRÔNOMO DIDÁTICO ---
+        let metroIntervalId = null;
+        let isMetroOn = false;
+        let bpm = 100;
+        const btnMetro = document.getElementById('btn-metro');
+        const bpmControl = document.getElementById('bpm-control');
+        const bpmDisplay = document.getElementById('bpm-display');
+        const metroLight = document.getElementById('metro-light');
+
+        bpmControl.addEventListener('input', (e) => {
+            bpm = parseInt(e.target.value);
+            bpmDisplay.innerText = `${bpm} BPM`;
+            if (isMetroOn) {
+                reiniciarMetronomo();
+            }
+        });
+
+        // Toca o som "click" de marcação de tempo clássico do metrônomo
+        function playMetroClick() {
+            if (!audioCtx) initAudio();
+            const time = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(1000, time); // Som agudo limpo
+            gain.gain.setValueAtTime(0.4, time);
+            gain.gain.exponentialRampToValueAtTime(0.001, time + 0.05);
+
+            osc.connect(gain);
+            gain.connect(mainVolumeNode);
+            osc.start(time);
+            osc.stop(time + 0.06);
+
+            // Piscar luz visual simultaneamente
+            metroLight.className = "w-4 h-4 rounded-full bg-indigo-400 border border-indigo-300 glow-bumbo transition-all duration-100";
+            setTimeout(() => {
+                metroLight.className = "w-4 h-4 rounded-full bg-slate-800 border border-slate-700 transition-all duration-100";
+            }, 80);
+        }
+
+        function alternarMetronomo() {
+            if (isMetroOn) {
+                clearInterval(metroIntervalId);
+                btnMetro.innerText = "Ligar";
+                btnMetro.className = "bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-4 py-2 rounded-xl text-xs transition active:scale-95 whitespace-nowrap";
+                isMetroOn = false;
+            } else {
+                initAudio();
+                isMetroOn = true;
+                btnMetro.innerText = "Desligar";
+                btnMetro.className = "bg-rose-600 hover:bg-rose-500 text-white font-bold px-4 py-2 rounded-xl text-xs transition active:scale-95 whitespace-nowrap";
+                playMetroClick(); // Toca o primeiro imediato
+                const intervalMs = (60 / bpm) * 1000;
+                metroIntervalId = setInterval(playMetroClick, intervalMs);
+            }
+        }
+
+        function reiniciarMetronomo() {
+            clearInterval(metroIntervalId);
+            const intervalMs = (60 / bpm) * 1000;
+            metroIntervalId = setInterval(playMetroClick, intervalMs);
+        }
+
+        btnMetro.addEventListener('click', alternarMetronomo);
+
+
+        // --- 5. SISTEMA DO GRAVADOR DE RITMO (Ideal para atividades!) ---
+        let gravando = false;
+        let tempoInicioGravacao = 0;
+        let notasGravadas = []; // Lista contendo {instrumento, tempo}
+        let reproduzindoLoop = null;
+
+        const btnRecord = document.getElementById('btn-record');
+        const btnPlayRecord = document.getElementById('btn-play-record');
+        const btnClearRecord = document.getElementById('btn-clear-record');
+        const recordText = document.getElementById('record-text');
+        const recordIcon = document.getElementById('record-icon');
+
+        function gravarBatida(instrumento) {
+            if (!gravando) return;
+            const tempoAtual = performance.now() - tempoInicioGravacao;
+            notasGravadas.push({ instrumento, tempo: tempoAtual });
+        }
+
+        btnRecord.addEventListener('click', () => {
+            initAudio();
+            // Interrompe reproduções se ativo
+            pararReproducao();
+
+            if (!gravando) {
+                // Inicia Gravação
+                gravando = true;
+                notasGravadas = [];
+                tempoInicioGravacao = performance.now();
+                btnRecord.classList.replace('bg-rose-600', 'bg-red-500');
+                btnRecord.classList.add('animate-pulse');
+                recordText.innerText = "Gravando...";
+                recordIcon.className = "w-2.5 h-2.5 rounded bg-white"; // Muda círculo para quadrado de stop
+                
+                // Desativa botões auxiliares durante gravação
+                btnPlayRecord.disabled = true;
+                btnClearRecord.disabled = true;
+            } else {
+                // Para Gravação
+                gravando = false;
+                btnRecord.classList.replace('bg-red-500', 'bg-rose-600');
+                btnRecord.classList.remove('animate-pulse');
+                recordText.innerText = "Gravar";
+                recordIcon.className = "w-2.5 h-2.5 rounded-full bg-white";
+
+                // Se gravou alguma coisa, libera reprodução e limpeza
+                if (notasGravadas.length > 0) {
+                    btnPlayRecord.disabled = false;
+                    btnClearRecord.disabled = false;
+                }
+            }
+        });
+
+        // Função para rodar a sequência gravada
+        btnPlayRecord.addEventListener('click', () => {
+            if (reproduzindoLoop) {
+                pararReproducao();
+            } else {
+                iniciarReproducao();
+            }
+        });
+
+        function iniciarReproducao() {
+            if (notasGravadas.length === 0) return;
+            btnPlayRecord.innerText = "⏹️ Parar";
+            btnPlayRecord.className = "flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-3 rounded-xl text-xs transition active:scale-95 flex items-center justify-center gap-1";
+            
+            // Descobre o tempo total da gravação para fazer o loop automático
+            const ultimoTempo = notasGravadas[notasGravadas.length - 1].tempo;
+            const tempoTotalLoop = ultimoTempo + 400; // margem extra de silêncio no fim do loop
+
+            let timeouts = [];
+
+            function rodarNotas() {
+                notasGravadas.forEach(nota => {
+                    const timer = setTimeout(() => {
+                        triggerInstrumento(nota.instrumento);
+                    }, nota.tempo);
+                    timeouts.push(timer);
+                });
+            }
+
+            rodarNotas(); // Roda a primeira vez
+            
+            // Loop infinito da sequência
+            reproduzindoLoop = setInterval(() => {
+                rodarNotas();
+            }, tempoTotalLoop);
+
+            // Guardamos os timers ativos para podermos interromper tudo de uma vez
+            reproduzindoLoop.timeouts = timeouts;
+        }
+
+        function pararReproducao() {
+            if (!reproduzindoLoop) return;
+            
+            // Limpa o loop principal e todos os timeouts agendados que ainda iam tocar
+            clearInterval(reproduzindoLoop);
+            if (reproduzindoLoop.timeouts) {
+                reproduzindoLoop.timeouts.forEach(t => clearTimeout(t));
+            }
+            
+            reproduzindoLoop = null;
+            btnPlayRecord.innerText = "▶️ Reproduzir";
+            btnPlayRecord.className = "flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-2 px-3 rounded-xl text-xs transition active:scale-95 flex items-center justify-center gap-1";
+        }
+
+        // Limpa a memória das notas gravadas
+        btnClearRecord.addEventListener('click', () => {
+            pararReproducao();
+            notasGravadas = [];
+            btnPlayRecord.disabled = true;
+            btnClearRecord.disabled = true;
+        });
+
+    </script>
+</body>
+</html>
